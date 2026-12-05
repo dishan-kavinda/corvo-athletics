@@ -239,3 +239,19 @@ Utilities: `bg-ink`, `text-bone`, `border-graphite`, `text-gold`, etc.
 - [2026-06-12] **The Threshold** (SplitChooser) is the permanent front door: proxy.ts no longer redirects / to /home when the aesthetic cookie exists — root ALWAYS shows the chooser; the cookie only controls theming inside. Pick sequence: setChosen -> portal animation (SavagePortal red rift detonation + screen shake / LuxuryPortal espresso circle + gold rim + Welcome to the House.) -> navigate to /home after 1250ms.
 - [2026-06-12] **Chooser ambient kit:** GoldBezel + DustField + sheen-sweep + hairline frame (luxury) vs Reticle + scanlines + EmberField + EKGPulse + .glitch-burst headline (savage), separated by RiftSeam (bolt-flicker lightning arcs + ekg-run gold filament). "CHOOSE YOUR DIMENSION" label uses mix-blend-mode: difference to read on both panels.
 - [2026-06-12] **De-AI details:** marquee separators are rotated 5px diamonds (not unicode stars); product trust row uses hairline stroke SVG icons. Pattern: replace typographic-dingbat/arrow placeholders with drawn SVG when polishing.
+
+## Decision Log (2026-12-05)
+
+- [2026-12-05] **Front-end first, backend later.** User wants the redesign finished BEFORE choosing/hooking up a backend (Shopify likely, not decided). src/lib/wix.ts no longer throws without NEXT_PUBLIC_WIX_CLIENT_ID; wix-products returns [] when unconfigured. Cart/search/auth/checkout/orders still call Wix and fail gracefully. pnpm lives at %APPDATA%
+pm (not on PowerShell PATH) - use `npx pnpm dev`.
+- [2026-12-05] **Redesign brief (user answers):** buyer = everyday gym-goers 18-35 in NZ; launch = apparel first (tees/hoodies/shorts, print-on-demand); price = mid (tee ~$60-80, hoodie ~$120-150 NZD); ONE identity, not Savage/Luxury split. Chooser page and dual theming are to be removed. Logo + red eye stay.
+
+## Do-Not-Repeat (2026-12-05)
+- Never declare a React component inside another component body (checkout Field remounted inputs and wiped values). Define at module scope.
+- SVG textPath textLength is ignored in Chrome; tune letterSpacing to the circumference instead.
+- Grid children need min-w-0 or an overflow-x-auto table widens the whole page on phones.
+- (2026-12-05) User rejected acid-lime/volt accent ("looks worse") and the raven-as-V wordmark. Keep crimson/black/white; contrast accent is ice teal #38d9cf on dark only.
+- (2026-12-05) If Turbopack serves a stale CSS chunk after token edits, make a real content change to globals.css (touch is not enough).
+- (2026-12-05) Browser screenshot tool at scale<1 can show a stale mid-animation frame; use scale 1 after waiting. Tailwind v4 uses the CSS translate property, so animating transform on top of translate-* classes double-offsets: use inline/own transforms.
+- (2026-12-05) Sizing is NOT a hero element per user; hero has one action only: Shop. Hero attempts 1-5 (plate roundel, range tiles, raven-as-V, volt palette, barbell rack) all rejected as generic/AI-looking; ask what they want instead of guessing again.
+- (2026-12-05) Home hero is now a pinned scroll stage (ProductStage). Stage offset must equal real header height (6rem = 96px), not 6.5rem, or a white strip shows. Reduced motion unpins it into stacked cards.
