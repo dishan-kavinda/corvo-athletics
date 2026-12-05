@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-12-05T02:45:59.733Z
-> Files: 4 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-05T05:16:54.343Z
+> Files: 7 tracked | Anatomy hits: 0 | Misses: 0
 
 ## ../../../../AppData/Local/Temp/
 
@@ -26,7 +26,7 @@
 
 ## src/app/
 
-- `globals.css` — Styles: 79 rules, 31 vars (~4420 tok)
+- `globals.css` — Styles: 79 rules, 31 vars (~4451 tok)
 
 ## src/app/about/
 
@@ -120,8 +120,11 @@
 
 ## src/components/store/
 
-- `Garment.tsx` — Authored flat-lay garment illustrations. These are placeholders until (~1822 tok)
+- `FooterSignup.tsx` — The home page already has its own sign-up block, so the footer one steps aside there. (~180 tok)
+- `Garment.tsx` — Authored flat-lay garment illustrations. These are placeholders until (~1841 tok)
+- `ProductDetail.tsx` — LINES (~3971 tok)
 - `ProductStage.tsx` — Pinned product stage. The page scrolls natively while a sticky stage (~1880 tok)
+- `SiteFooter.tsx` — SiteFooter (~584 tok)
 - `SiteHeader.tsx` — SiteHeader — renders modal (~1351 tok)
 
 ## src/components/svg/

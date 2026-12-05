@@ -1235,3 +1235,11 @@ Verified working with real customer orders #10005 (DISHAN BULUGODA, 8 Mt Street 
 
 | Time | Action | File(s) | Outcome | ~Tokens |
 |------|--------|---------|---------|--------|
+| 18:15 | Created src/components/store/FooterSignup.tsx | — | ~180 |
+| 18:15 | Edited src/components/store/SiteFooter.tsx | removed 7 lines | ~8 |
+| 18:15 | Edited src/components/store/SiteFooter.tsx | "./FirstDropForm" → "./FooterSignup" | ~14 |
+| 18:15 | Edited src/app/globals.css | CSS: min-width, transform, transform-origin | ~42 |
+| 18:16 | Edited src/components/store/Garment.tsx | 2→2 lines | ~32 |
+| 18:16 | Edited src/components/store/Garment.tsx | 5→5 lines | ~21 |
+| 18:16 | Edited src/components/store/Garment.tsx | "57.5%" → "59%" | ~15 |
+| 18:16 | Edited src/components/store/ProductDetail.tsx | 4→4 lines | ~104 |

@@ -352,6 +352,9 @@ body {
 .stage-facts > div { display: flex; align-items: baseline; gap: 0.5rem; }
 .stage-facts dt:not(.sr-only) { opacity: 0.6; }
 .stage-facts dd { margin: 0; }
+@media (min-width: 768px) {
+  .stage-art > div { transform: scale(1.14); transform-origin: 50% 46%; }
+}
 @media (max-width: 767px) {
   .stage-wrap { height: calc(100lvh - 6rem + 200lvh); }
   .stage-info { grid-template-columns: 1fr auto; padding-right: 1rem; padding-bottom: 4.6rem; }
@@ -388,3 +391,5 @@ body {
 /* deslop */
 /* palette v3 */
 /* vdots */
+/* hero-scale */
+/* shorts-scale */

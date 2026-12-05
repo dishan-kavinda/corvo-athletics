@@ -27,10 +27,10 @@ const LINES: Record<'top' | 'shorts', Line[]> = {
     { key: 'sleeve', x1: 80, y1: 96, x2: 36, y2: 208, lx: 18, ly: 250, anchor: 'start' },
   ],
   shorts: [
-    { key: 'waist', x1: 104, y1: 94, x2: 296, y2: 94, lx: 200, ly: 66, anchor: 'middle' },
-    { key: 'hip', x1: 92, y1: 150, x2: 308, y2: 150, lx: 200, ly: 142, anchor: 'middle' },
-    { key: 'length', x1: 56, y1: 76, x2: 56, y2: 376, lx: 48, ly: 236, anchor: 'end' },
-    { key: 'inseam', x1: 200, y1: 200, x2: 200, y2: 376, lx: 224, ly: 300, anchor: 'start' },
+    { key: 'waist', x1: 85, y1: 82, x2: 315, y2: 82, lx: 200, ly: 52, anchor: 'middle' },
+    { key: 'hip', x1: 70, y1: 149, x2: 330, y2: 149, lx: 200, ly: 141, anchor: 'middle' },
+    { key: 'length', x1: 27, y1: 60, x2: 27, y2: 420, lx: 36, ly: 244, anchor: 'start' },
+    { key: 'inseam', x1: 200, y1: 209, x2: 200, y2: 420, lx: 229, ly: 329, anchor: 'start' },
   ],
 };
 

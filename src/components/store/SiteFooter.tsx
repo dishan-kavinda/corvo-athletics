@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/layout/Logo';
-import { FirstDropForm } from './FirstDropForm';
+import { FooterSignup } from './FooterSignup';
 import { brand, footerNav, policy, money } from '@/content/site';
 
 export function SiteFooter() {
@@ -10,13 +10,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <Logo height={56} style={{ color: '#f4f4f2' }} />
-            <p className="display mt-6 max-w-[14ch] text-[2.4rem]">First drop list.</p>
-            <p className="mt-3 max-w-[40ch] text-[var(--steel-light)]">
-              Be the first to know when the shop opens. One email, no spam.
-            </p>
-            <div className="mt-5 max-w-[460px]">
-              <FirstDropForm dark />
-            </div>
+            <FooterSignup />
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">

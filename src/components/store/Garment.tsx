@@ -61,7 +61,7 @@ const SHORTS = {
 const chestLogo: Record<ProductType, { left: string; top: string; width: string }> = {
   tee: { left: '36%', top: '27%', width: '28%' },
   hoodie: { left: '37%', top: '35%', width: '26%' },
-  shorts: { left: '57.5%', top: '43%', width: '15%' },
+  shorts: { left: '59%', top: '44.7%', width: '18%' },
 };
 
 export function Garment({ type, tone = 'black', variant = 'regular', label, className }: GarmentProps) {
@@ -113,7 +113,7 @@ export function Garment({ type, tone = 'black', variant = 'regular', label, clas
             </>
           )}
           {type === 'shorts' && (
-            <>
+            <g transform="translate(200 240) scale(1.2) translate(-200 -226)">
               <path d={SHORTS.body} fill={t.fill} stroke={t.line} strokeWidth="3" />
               <path d={SHORTS.waist} fill={t.fill} stroke={t.line} strokeWidth="3" />
               {SHORTS.hems.map((d) => (
@@ -125,7 +125,7 @@ export function Garment({ type, tone = 'black', variant = 'regular', label, clas
               {SHORTS.cords.map((d) => (
                 <path key={d} d={d} fill="none" stroke={t.print} strokeWidth="3" opacity="0.7" />
               ))}
-            </>
+            </g>
           )}
         </g>
       </svg>

@@ -3018,6 +3018,54 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-05T02:45:58.735Z"
+    },
+    {
+      "id": "bug-186",
+      "timestamp": "2026-12-05T05:15:19.857Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/components/store/SiteFooter.tsx",
+      "root_cause": "Had './FirstDropForm'",
+      "fix": "Changed to './FooterSignup'",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T05:15:19.857Z"
+    },
+    {
+      "id": "bug-187",
+      "timestamp": "2026-12-05T05:16:42.130Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/components/store/Garment.tsx",
+      "root_cause": "Had '57.5%'",
+      "fix": "Changed to '59%'",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T05:16:42.130Z"
+    },
+    {
+      "id": "bug-188",
+      "timestamp": "2026-12-05T05:16:54.355Z",
+      "error_message": "CSS fix: key",
+      "file": "src/components/store/ProductDetail.tsx",
+      "root_cause": "key: 'inseam', x1: 200, y1: 200, x2: 200, y2: 376, lx: 224, ly: 300, anchor: 'start' → 'inseam', x1: 200, y1: 209, x2: 200, y2: 420, lx: 229, ly: 329, anchor: 'start'",
+      "fix": "Changed key: 'inseam', x1: 200, y1: 200, x2: 200, y2: 376, lx: 224, ly: 300, anchor: 'start' → 'inseam', x1: 200, y1: 209, x2: 200, y2: 420, lx: 229, ly: 329, anchor: 'start'",
+      "tags": [
+        "auto-detected",
+        "style-fix",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T05:16:54.355Z"
     }
   ]
 }
