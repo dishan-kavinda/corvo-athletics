@@ -1,20 +1,32 @@
 import Link from 'next/link';
-import { ProductCard } from '@/components/store/ProductCard';
+import { Logo } from '@/components/layout/Logo';
 import { Reveal } from '@/components/store/Reveal';
 import { ProductStage } from '@/components/store/ProductStage';
 import { Garment } from '@/components/store/Garment';
 import { MeasureOverlay } from '@/components/store/ProductDetail';
 import { FirstDropForm } from '@/components/store/FirstDropForm';
-import { products } from '@/content/catalog';
+import { products, typeLabels } from '@/content/catalog';
 import { money, policy, STORE_OPEN } from '@/content/site';
 
 export const metadata = {
   alternates: { canonical: '/' },
 };
 
-const heroOrder = ['corvo-pullover-hoodie', 'corvo-training-tee', 'corvo-oversized-tee', 'corvo-training-shorts']
-  .map((slug) => products.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+const heroCategories = (['hoodie', 'tee', 'shorts'] as const).map((type) => ({
+  type,
+  label: typeLabels[type],
+  items: products.filter((p) => p.type === type),
+}));
+
+const FIT_NOTES: Record<string, string> = {
+  'Regular fit': 'Close through the chest and shoulders, with room to move.',
+  'Oversized fit': 'Boxier body and a dropped shoulder. Size down for a regular fit.',
+  'Relaxed fit': 'Relaxed through the body so it layers over a tee.',
+};
+const fits = (['Regular fit', 'Oversized fit', 'Relaxed fit'] as const).map((fit) => {
+  const items = products.filter((p) => p.fit === fit);
+  return { fit, note: FIT_NOTES[fit], items, art: items[0] };
+});
 
 export default function Home() {
   const demo = products[0];
@@ -24,22 +36,36 @@ export default function Home() {
   return (
     <>
       {/* ── 1. First screen: pinned product stage, one action ── */}
-      <ProductStage products={heroOrder} />
+      <ProductStage categories={heroCategories} />
 
-      {/* ── 2. The range ── */}
+      {/* ── 2. Pick your fit ── */}
       <section aria-labelledby="range-h" className="py-16 md:py-24">
         <div className="shell">
           <div className="flex items-end justify-between gap-6">
-            <h2 id="range-h" className="display text-[clamp(2.4rem,5vw,4rem)]"><Reveal>The first range</Reveal></h2>
+            <h2 id="range-h" className="display text-[clamp(2.4rem,5vw,4rem)]"><Reveal>Pick your fit</Reveal></h2>
             <Link href="/shop" className="link-quiet hidden min-h-[44px] items-center font-semibold sm:flex">
               See everything
             </Link>
           </div>
           <hr className="gauge mt-5 border-0" />
-          <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 lg:gap-x-6">
-            {products.map((p) => (
-              <li key={p.slug}>
-                <ProductCard product={p} />
+          <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
+            {fits.map((f) => (
+              <li key={f.fit} className="flex flex-col bg-[var(--chalk-2)] p-5 sm:p-6">
+                <div className="mx-auto w-full max-w-[220px]">
+                  <Garment type={f.art.type} tone="black" variant={f.fit === 'Oversized fit' ? 'oversized' : 'regular'} label={`Illustrated mockup, ${f.fit}`} />
+                </div>
+                <h3 className="display mt-4 text-3xl">{f.fit}</h3>
+                <p className="mt-2 max-w-[34ch] text-[var(--steel)]">{f.note}</p>
+                <ul className="mt-5 divide-y divide-[var(--chalk-line)] border-t border-[var(--chalk-line)]">
+                  {f.items.map((p) => (
+                    <li key={p.slug}>
+                      <Link href={`/shop/${p.slug}`} className="flex min-h-[48px] items-center justify-between gap-4 font-semibold hover:text-[var(--plate-deep)]">
+                        <span>{p.name}</span>
+                        <span className="measure">{money(p.price)}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </li>
             ))}
           </ul>
@@ -102,6 +128,17 @@ export default function Home() {
               </div>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* ── 4b. Closing: the mark, one line, one action ── */}
+      <section aria-label="Corvo Athletic" className="on-dark relative overflow-hidden bg-[var(--rubber)] text-[#f2f2f0]">
+        <div className="shell flex flex-col items-center py-20 text-center md:py-28">
+          <Logo height={120} style={{ color: '#f4f4f2' }} />
+          <p className="display mt-8 max-w-[18ch] text-[clamp(2rem,4.4vw,3.4rem)]">Designed in New Zealand. Printed to order.</p>
+          <Link href="/shop" className="btn btn-plate mt-8">
+            Shop the range
+          </Link>
         </div>
       </section>
 

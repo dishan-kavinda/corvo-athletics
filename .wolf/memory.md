@@ -1243,3 +1243,4 @@ Verified working with real customer orders #10005 (DISHAN BULUGODA, 8 Mt Street 
 | 18:16 | Edited src/components/store/Garment.tsx | 5→5 lines | ~21 |
 | 18:16 | Edited src/components/store/Garment.tsx | "57.5%" → "59%" | ~15 |
 | 18:16 | Edited src/components/store/ProductDetail.tsx | 4→4 lines | ~104 |
+| 18:33 | Hero colour swatches (paletteFor clash rule), hero opens on hoodie/bone, ghost V+O tints, backdrop grid+ruler, subtle backlight, bigger+centred shorts, fit row replaces grid, raven closing section, footer signup hidden on home | ProductStage.tsx, page.tsx, Garment.tsx, ProductDetail.tsx, FooterSignup.tsx, SiteFooter.tsx, globals.css | ok, tsc clean, checked desktop+phone | ~9000 |

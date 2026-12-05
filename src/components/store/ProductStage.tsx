@@ -4,7 +4,13 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Garment } from './Garment';
 import { money } from '@/content/site';
-import type { Product, Tone } from '@/content/catalog';
+import type { Product, ProductType, Tone } from '@/content/catalog';
+
+export interface StageCategory {
+  type: ProductType;
+  label: string;
+  items: Product[];
+}
 
 /**
  * Pinned product stage. The page scrolls natively while a sticky stage
@@ -16,15 +22,20 @@ import type { Product, Tone } from '@/content/catalog';
 const PHASES: { bg: string; fg: string; ghost: string; ghostV: string; ghostO: string; tone: Tone; ctaBg: string; ctaFg: string }[] = [
   { bg: '#e2dbcb', fg: '#111113', ghost: 'rgba(0,0,0,0.07)', ghostV: 'rgba(217,38,46,0.22)', ghostO: 'rgba(11,107,103,0.18)', tone: 'black', ctaBg: '#111113', ctaFg: '#ffffff' },
   { bg: '#0c0c0d', fg: '#f2f2f0', ghost: 'rgba(255,255,255,0.07)', ghostV: 'rgba(190,62,68,0.2)', ghostO: 'rgba(90,190,184,0.1)', tone: 'chalk', ctaBg: '#d9262e', ctaFg: '#ffffff' },
-  { bg: '#d9262e', fg: '#ffffff', ghost: 'rgba(0,0,0,0.16)', ghostV: 'rgba(255,255,255,0.2)', ghostO: 'rgba(12,12,13,0.3)', tone: 'black', ctaBg: '#ffffff', ctaFg: '#b71c23' },
   { bg: '#0c3b3c', fg: '#ffffff', ghost: 'rgba(56,217,207,0.12)', ghostV: 'rgba(236,230,217,0.2)', ghostO: 'rgba(56,217,207,0.26)', tone: 'chalk', ctaBg: '#ece6d9', ctaFg: '#0c3b3c' },
 ];
 
-export function ProductStage({ products }: { products: Product[] }) {
+function fitsOf(c: StageCategory): string {
+  const fits = [...new Set(c.items.map((p) => p.fit.replace(' fit', '').toLowerCase()))];
+  const text = fits.length > 1 ? fits.slice(0, -1).join(', ') + ' and ' + fits[fits.length - 1] : fits[0];
+  return text.charAt(0).toUpperCase() + text.slice(1) + (fits.length > 1 ? ' fits' : ' fit');
+}
+
+export function ProductStage({ categories }: { categories: StageCategory[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState(0);
-  const n = Math.min(products.length, PHASES.length);
+  const n = Math.min(categories.length, PHASES.length);
 
   useEffect(() => {
     let raf = 0;
@@ -74,7 +85,7 @@ export function ProductStage({ products }: { products: Product[] }) {
       <div
         ref={stageRef}
         className="stage"
-        style={{ backgroundColor: cur.bg, color: cur.fg, ['--ghost' as string]: cur.ghost, ['--ghost-v' as string]: cur.ghostV, ['--ghost-o' as string]: cur.ghostO }}
+        style={{ backgroundColor: cur.bg, color: cur.fg, ['--stage-bg' as string]: cur.bg, ['--ghost' as string]: cur.ghost, ['--ghost-v' as string]: cur.ghostV, ['--ghost-o' as string]: cur.ghostO }}
       >
         <h1 className="sr-only">Corvo Athletic. Training wear made to fit.</h1>
 
@@ -92,13 +103,13 @@ export function ProductStage({ products }: { products: Product[] }) {
           </p>
         </div>
 
-        <div className="stage-dots" role="group" aria-label="Choose product">
-          {products.slice(0, n).map((p, i) => (
+        <div className="stage-dots" role="group" aria-label="Choose category">
+          {categories.slice(0, n).map((c, i) => (
             <button
-              key={p.slug}
+              key={c.type}
               type="button"
               onClick={() => goTo(i)}
-              aria-label={`Show ${p.name}`}
+              aria-label={`Show ${c.label}`}
               aria-current={phase === i ? 'true' : undefined}
               className="stage-dot"
             >
@@ -107,25 +118,27 @@ export function ProductStage({ products }: { products: Product[] }) {
           ))}
         </div>
 
-        {/* slides */}
-        {products.slice(0, n).map((p, i) => {
+        {/* slides: one per category */}
+        {categories.slice(0, n).map((c, i) => {
           const ph = PHASES[i];
+          const rep = c.items[0];
+          const from = Math.min(...c.items.map((x) => x.price));
           const state = i === phase ? 'on' : i < phase ? 'before' : 'after';
           return (
             <div
-              key={p.slug}
+              key={c.type}
               className="stage-slide"
               data-state={state}
               inert={i !== phase}
               style={{ ['--card-bg' as string]: ph.bg, ['--card-fg' as string]: ph.fg }}
             >
-              <Link href={`/shop/${p.slug}`} aria-label={`${p.name}, ${money(p.price)}`} className="stage-art">
+              <Link href={`/shop?type=${c.type}`} aria-label={`Shop ${c.label.toLowerCase()}`} className="stage-art">
                 <div className="h-full max-w-full" style={{ aspectRatio: '5 / 6' }}>
                   <Garment
-                    type={p.type}
+                    type={rep.type}
                     tone={ph.tone}
-                    variant={p.fit === 'Oversized fit' ? 'oversized' : 'regular'}
-                    label={`Illustrated mockup of ${p.name}`}
+                    variant={rep.fit === 'Oversized fit' ? 'oversized' : 'regular'}
+                    label={`Illustrated mockup of ${c.label.toLowerCase()}`}
                   />
                 </div>
               </Link>
@@ -133,37 +146,31 @@ export function ProductStage({ products }: { products: Product[] }) {
                 <p className="measure stage-count">
                   {String(i + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
                 </p>
-                <p className="display stage-name">{p.name}</p>
-                <p className="measure stage-price">{money(p.price)}</p>
+                <p className="display stage-name">{c.label}</p>
+                <p className="measure stage-price">From {money(from)}</p>
               </div>
             </div>
           );
         })}
 
         <Link
-          href="/shop"
+          href={`/shop?type=${categories[phase].type}`}
           className="btn stage-cta"
           style={{ backgroundColor: cur.ctaBg, color: cur.ctaFg }}
         >
-          Shop the range
+          Shop {categories[phase].label.toLowerCase()}
         </Link>
 
         {/* spec strip: facts about the product on screen */}
         <dl className="stage-facts">
           <div>
-            <dt className="sr-only">Fit</dt>
-            <dd>{products[phase].fit}</dd>
+            <dt className="sr-only">Fits</dt>
+            <dd>{fitsOf(categories[phase])}</dd>
           </div>
           <div>
             <dt>Sizes</dt>
             <dd className="measure">
-              {products[phase].sizes[0]} to {products[phase].sizes[products[phase].sizes.length - 1]}
-            </dd>
-          </div>
-          <div>
-            <dt className="sr-only">Colours</dt>
-            <dd>
-              {products[phase].colours.length} {products[phase].colours.length === 1 ? 'colour' : 'colours'}
+              {categories[phase].items[0].sizes[0]} to {categories[phase].items[0].sizes[categories[phase].items[0].sizes.length - 1]}
             </dd>
           </div>
         </dl>
