@@ -1,80 +1,60 @@
-import { FadeIn } from '@/components/motion/FadeIn';
+import Link from 'next/link';
+import { PageHead } from '@/components/store/PageHead';
+import { money, policy, STORE_OPEN } from '@/content/site';
 
 export const metadata = {
   title: 'Shipping',
-  description: 'Corvo Athletic shipping — free NZ delivery on orders over $100, dispatched within 1–2 business days.',
+  description: 'Free New Zealand shipping on orders over NZ$100. How made-to-order delivery works.',
   alternates: { canonical: '/shipping' },
 };
 
-const rows = [
-  { region: 'New Zealand — orders over $100', time: '2–5 business days', cost: 'Free' },
-  { region: 'New Zealand — orders under $100', time: '2–5 business days', cost: 'Calculated at checkout' },
-  { region: 'Rural addresses', time: '+1–2 business days', cost: 'Same as above' },
-];
-
 export default function ShippingPage() {
+  const rows = [
+    { where: `New Zealand, orders over ${money(policy.freeShippingOver.value)}`, time: policy.nzDelivery.value, cost: 'Free' },
+    { where: `New Zealand, orders under ${money(policy.freeShippingOver.value)}`, time: policy.nzDelivery.value, cost: 'Shown at checkout' },
+    { where: 'Rural addresses', time: 'Add 1–2 business days', cost: 'Same as above' },
+  ];
   return (
-    <section className="py-24 md:py-32" style={{ background: 'var(--page-bg)' }}>
-      <div className="shell">
-        <FadeIn>
-          <p className="eyebrow mb-4">── Delivery</p>
-          <h1
-            className="font-display uppercase leading-[0.9] mb-6"
-            style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)', letterSpacing: '-0.01em' }}
-          >
-            Shipping
-          </h1>
-          <p className="text-sm leading-relaxed mb-16 max-w-md" style={{ color: 'var(--muted)' }}>
-            Every order is dispatched from New Zealand within 1–2 business days.
-            You&apos;ll receive tracking the moment it leaves our hands.
+    <>
+      <PageHead
+        title="Shipping"
+        intro="Every piece is printed to order, so there are two stages: making it, then delivering it. We tell you both."
+      />
+      <div className="shell py-12 md:py-16">
+        {!STORE_OPEN && (
+          <p className="mb-8 max-w-3xl border-2 border-[var(--flag)] bg-[#fff6d6] px-4 py-3 font-semibold">
+            Draft terms for review. Making and delivery times are confirmed with our print partner before the shop opens.
           </p>
-        </FadeIn>
-
-        <FadeIn delay={0.1}>
-          <div className="max-w-3xl" style={{ border: '1px solid var(--border)' }}>
-            {/* Table header */}
-            <div
-              className="grid grid-cols-3 gap-4 px-6 py-4"
-              style={{ background: 'var(--surface-elevated)', borderBottom: '1px solid var(--border)' }}
-            >
-              {['Destination', 'Delivery Time', 'Cost'].map((h) => (
-                <p key={h} className="eyebrow" style={{ letterSpacing: '0.24em', fontSize: '10px' }}>{h}</p>
+        )}
+        <div className="max-w-3xl overflow-x-auto">
+          <table className="w-full min-w-[520px] border-collapse text-left">
+            <caption className="sr-only">Delivery times and cost</caption>
+            <thead>
+              <tr className="border-b-2 border-[var(--ink)]">
+                {['Destination', 'Delivery time', 'Cost'].map((h) => (
+                  <th key={h} scope="col" className="stamp py-3 pr-4 text-[var(--steel)]">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr key={r.where} className="border-b border-[var(--chalk-line)] align-top">
+                  <th scope="row" className="py-4 pr-4 font-semibold">{r.where}</th>
+                  <td className="py-4 pr-4">{r.time}</td>
+                  <td className="measure py-4 pr-4 text-lg">{r.cost}</td>
+                </tr>
               ))}
-            </div>
-            {rows.map((r, i) => (
-              <div
-                key={r.region}
-                className="grid grid-cols-3 gap-4 px-6 py-5"
-                style={{
-                  background: 'var(--surface)',
-                  borderBottom: i < rows.length - 1 ? '1px solid var(--border)' : 'none',
-                }}
-              >
-                <p className="text-sm" style={{ color: 'var(--page-fg)' }}>{r.region}</p>
-                <p className="text-sm" style={{ color: 'var(--muted)' }}>{r.time}</p>
-                <p className="text-sm" style={{ color: r.cost === 'Free' ? 'var(--accent)' : 'var(--muted)', fontWeight: r.cost === 'Free' ? 600 : 400 }}>
-                  {r.cost}
-                </p>
-              </div>
-            ))}
-          </div>
-        </FadeIn>
-
-        <FadeIn delay={0.2}>
-          <div className="mt-12 max-w-3xl">
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-              Questions about your delivery?{' '}
-              <a
-                href="/contact"
-                style={{ color: 'var(--accent)', textDecoration: 'underline', textUnderlineOffset: '4px' }}
-              >
-                Contact support
-              </a>{' '}
-              with your order number and we&apos;ll track it down.
-            </p>
-          </div>
-        </FadeIn>
+            </tbody>
+          </table>
+        </div>
+        <div className="prose-plain mt-10 space-y-4">
+          <h2 className="display text-3xl">Making time</h2>
+          <p>{policy.dispatch.value}. Your confirmation email will state the making time for your order, and you will get tracking when it ships.</p>
+          <p>
+            Questions about a delivery? <Link href="/contact" className="link-quiet">Email us</Link> with your order number.
+          </p>
+        </div>
       </div>
-    </section>
+    </>
   );
 }

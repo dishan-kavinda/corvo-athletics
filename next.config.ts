@@ -1,24 +1,19 @@
 import type { NextConfig } from 'next';
 
-const WIX_SITE_URL = 'https://dishanbulugoda.wixsite.com/my-site';
-
 const isProd = process.env.NODE_ENV === 'production';
 
 /* Content-Security-Policy.
-   - 'unsafe-inline' for scripts is required by Next.js inline bootstrap
-     scripts (no nonce support without middleware-based CSP); still blocks
-     loading script files from any foreign origin.
-   - 'unsafe-eval' is dev-only (Turbopack HMR needs it).
-   - Stripe entries follow Stripe's official CSP guide for Elements.
-   - Wix entries cover the browser SDK (cart) + product images. */
+   - 'unsafe-inline' scripts are needed by Next.js bootstrap scripts.
+   - 'unsafe-eval' is dev-only (Turbopack HMR).
+   - When a payments/shop backend is connected, add its script, frame and
+     connect origins here (and nothing broader). */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isProd ? '' : " 'unsafe-eval'"} https://js.stripe.com`,
+  `script-src 'self' 'unsafe-inline'${isProd ? '' : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://static.wixstatic.com https://*.stripe.com",
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  "connect-src 'self' https://api.stripe.com https://m.stripe.network https://*.stripe.com https://*.wixapis.com https://*.wix.com",
-  "frame-src https://js.stripe.com https://hooks.stripe.com https://m.stripe.network",
+  "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -32,36 +27,16 @@ const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-  {
-    key: 'Permissions-Policy',
-    value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com")',
-  },
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' },
 ];
 
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'static.wixstatic.com',
-      },
-    ],
-  },
   async headers() {
-    return [
-      {
-        source: '/(.*)',
-        headers: securityHeaders,
-      },
-    ];
+    return [{ source: '/(.*)', headers: securityHeaders }];
   },
-  async rewrites() {
-    return [
-      {
-        source: '/_api/:path*',
-        destination: `${WIX_SITE_URL}/_api/:path*`,
-      },
-    ];
+  async redirects() {
+    // The old chooser flow lived at /home; the homepage is now /.
+    return [{ source: '/home', destination: '/', permanent: true }];
   },
 };
 

@@ -1123,3 +1123,78 @@ Verified working with real customer orders #10005 (DISHAN BULUGODA, 8 Mt Street 
 | 15:45 | proxy.ts: root ALWAYS opens the chooser now (removed cookie redirect / to /home); cookie only themes the site. Verified 200 + chooser content with cookie set | src/proxy.ts | launch flow per owner request | ~200 |
 | 15:50 | De-AI sweep: marquee star chars replaced w/ crafted rotated-diamond separators; product trust row got hairline SVG icons (truck/returns/shield) replacing arrow chars; eyebrow inline styles converted to .eyebrow on product + about pages | MarqueeStrip, shop/[slug], about | high-end detailing | ~900 |
 | 19:41 | Session end: 161 writes across 41 files (globals.css, FeaturedProducts.tsx, page.tsx, ShopGrid.tsx, ProductGallery.tsx) | 34 reads | ~108744 tok |
+
+## Session: 2026-12-05 13:04
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 13:15 | Created src/lib/wix.ts | — | ~153 |
+| 13:15 | Created src/lib/wix-products.ts | — | ~122 |
+| 13:27 | Created docs/research-report.md | — | ~9563 |
+| 13:30 | Created docs/audit-A-design-critique.md | — | ~6055 |
+| 13:34 | Created docs/audit-B-technical-audit.md | — | ~10124 |
+| 13:53 | Created docs/research-browser-gym.md | — | ~10117 |
+| 13:53 | Created docs/research-browser-streetwear-nz-inspiration.md | — | ~10360 |
+| 13:54 | Created docs/redesign-plan.md | — | ~2374 |
+| 14:05 | Created PRODUCT.md | — | ~1136 |
+| 14:06 | Created ../../../AppData/Local/Temp/claude/s/923903561099/scratchpad/brief.md | — | ~1304 |
+| 14:07 | Created src/app/globals.css | — | ~2391 |
+| 14:07 | Created src/content/site.ts | — | ~591 |
+| 14:08 | Created src/content/catalog.ts | — | ~1592 |
+| 14:08 | Created src/components/store/Garment.tsx | — | ~1782 |
+| 14:08 | Created src/components/store/Dialog.tsx | — | ~883 |
+| 14:08 | Created src/components/store/CartProvider.tsx | — | ~917 |
+| 14:09 | Edited src/components/store/Dialog.tsx | 4→5 lines | ~32 |
+| 14:09 | Edited src/components/store/Dialog.tsx | inline fix | ~34 |
+| 14:09 | Edited src/components/store/Dialog.tsx | 1→3 lines | ~58 |
+| 14:09 | Created src/components/store/SizeChart.tsx | — | ~1099 |
+| 14:09 | Created src/components/store/ProductCard.tsx | — | ~513 |
+| 14:10 | Edited src/components/store/ProductCard.tsx | removed 2 lines | ~4 |
+| 14:10 | Edited src/components/store/ProductCard.tsx | inline fix | ~19 |
+| 14:10 | Created src/components/store/ProductDetail.tsx | — | ~3464 |
+| 14:10 | Created src/components/store/CartDrawer.tsx | — | ~1666 |
+| 14:10 | Created src/components/store/SiteHeader.tsx | — | ~1299 |
+| 14:10 | Created src/components/store/FirstDropForm.tsx | — | ~588 |
+| 14:10 | Created src/components/store/SiteFooter.tsx | — | ~662 |
+| 14:11 | Created src/app/layout.tsx | — | ~712 |
+| 14:11 | Edited src/components/store/ProductDetail.tsx | inline fix | ~33 |
+| 14:11 | Created src/components/store/Roundel.tsx | — | ~883 |
+| 14:11 | Created src/components/store/PageHead.tsx | — | ~206 |
+| 14:11 | Created src/app/page.tsx | — | ~2181 |
+| 14:12 | Created src/app/shop/page.tsx | — | ~800 |
+| 14:12 | Created src/app/shop/[slug]/page.tsx | — | ~653 |
+| 14:12 | Created src/app/size-guide/page.tsx | — | ~575 |
+| 14:12 | Created src/app/about/page.tsx | — | ~636 |
+| 14:12 | Created src/app/contact/page.tsx | — | ~475 |
+| 14:12 | Created src/app/shipping/page.tsx | — | ~776 |
+| 14:12 | Created src/app/returns/page.tsx | — | ~606 |
+| 14:12 | Created src/app/privacy/page.tsx | — | ~571 |
+| 14:12 | Created src/app/terms/page.tsx | — | ~505 |
+| 14:12 | Created src/app/account/page.tsx | — | ~234 |
+| 14:12 | Created src/app/not-found.tsx | — | ~175 |
+| 14:12 | Created src/app/sitemap.ts | — | ~146 |
+| 14:12 | Created src/app/robots.ts | — | ~82 |
+| 14:13 | Created src/app/checkout/CheckoutView.tsx | — | ~1984 |
+| 14:13 | Created src/app/checkout/page.tsx | — | ~57 |
+| 14:13 | Created next.config.ts | — | ~436 |
+| 14:13 | Edited src/components/store/SiteHeader.tsx | "/" → "${n.href}/" | ~22 |
+
+## Session: 2026-12-05 14:15
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 14:15 | Edited src/components/store/Roundel.tsx | 3→3 lines | ~26 |
+| 14:15 | Edited src/components/store/SiteHeader.tsx | "Preview: the shop opens s" → "Preview: shop opens soon." | ~14 |
+| 14:15 | Edited src/app/globals.css | 4→4 lines | ~37 |
+| 14:17 | Edited src/components/store/ProductDetail.tsx | modified filter() | ~107 |
+| 14:17 | Edited src/components/store/ProductDetail.tsx | "relative mx-auto max-w-[6" → "relative mx-auto max-w-[2" | ~22 |
+| 14:17 | Edited src/components/store/ProductDetail.tsx | ". Preview figures until o" → "Flat garment measurements" | ~51 |
+| 14:17 | Edited src/app/checkout/CheckoutView.tsx | inline fix | ~23 |
+| 00:00 | Redesign v3 verify+iterate: fixed ring text, chips, checkout Field remount, size-guide overflow; scores 27/40->31/40 critique, 15->16/20 audit | src/** | tsc clean, detector clean | ~20000 |
+| 00:00 | Hero rebuilt: 'Training wear made to fit.' + 2x2 range tiles, fits 100svh minus header; Roundel removed | src/app/page.tsx | verified 1440x800, 390x844 | ~6000 |
+| 00:00 | Hero is now CORVO wordmark with raven as V + 4-tile range row | src/app/page.tsx | verified 390 and desktop | ~4000 |
+| 00:00 | Palette: volt #c8f21c replaces red as action colour; red kept for raven eye + errors; hero = raven+CORVO lockup + volt ATHLETIC | globals.css, page.tsx, header | verified | ~5000 |
+| 00:00 | Palette: crimson restored; added ice teal #38d9cf as cool contrast accent (dark surfaces only). Volt rejected by user. Note: dev CSS chunk went stale until globals.css content changed | globals.css, page.tsx | verified | ~5000 |
+| 00:00 | Hero v5: barbell with crimson raven plates; 4 products hang from bar on hangers (HeroRack.tsx); swing-in entrance; ice teal ATHLETIC | HeroRack.tsx, page.tsx, globals.css | fits 1440x800 + 390x844; critique pending | ~9000 |
+| 00:00 | Hero: removed sizing link (single Shop CTA). Added SizeFinder (PDP), shop colour filter, guest-checkout note | SizeFinder.tsx, ProductDetail.tsx, shop/page.tsx, CheckoutView.tsx, page.tsx | tsc clean; finder+filter verified in browser | ~9000 |
+| 00:00 | Hero v6: pinned ProductStage (sticky, scroll phases, bg colour per product), ticker, Reveal headlines; HeroRack removed | ProductStage.tsx, Reveal.tsx, page.tsx, globals.css | verified 1440 + 390, tsc clean | ~12000 |
