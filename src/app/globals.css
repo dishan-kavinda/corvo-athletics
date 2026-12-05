@@ -315,9 +315,9 @@ body {
 /* v6 */
 
 /* ── Pinned product stage (home hero) ── */
-.stage-wrap { position: relative; height: calc(100svh - 6rem + 220svh); }
+.stage-wrap { position: relative; height: calc(100lvh - 6rem + 220lvh); transition: background-color 700ms var(--ease); }
 .stage {
-  position: sticky; top: 6rem; height: calc(100svh - 6rem); min-height: 520px; overflow: hidden;
+  position: sticky; top: 6rem; height: calc(100svh - 6rem); height: calc(100dvh - 6rem); min-height: 520px; overflow: hidden;
   transition: background-color 700ms var(--ease), color 700ms var(--ease);
 }
 .stage-ghost {
@@ -354,14 +354,14 @@ body {
 .stage-ticker:hover .stage-ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (max-width: 767px) {
-  .stage-wrap { height: calc(100svh - 6rem + 200svh); }
+  .stage-wrap { height: calc(100lvh - 6rem + 200lvh); }
   .stage-info { grid-template-columns: 1fr auto; padding-right: 1rem; padding-bottom: 4.6rem; }
   .stage-count { grid-column: 1 / -1; }
   .stage-cta { left: 1rem; right: 1rem; bottom: calc(44px + 0.8rem); justify-content: center; }
   .stage-pitch { font-size: 0.95rem; max-width: 24ch; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage-wrap { height: auto; }
+  .stage-wrap { height: auto; background-color: #0c0c0d !important; }
   .stage { position: static; height: auto; min-height: 0; background-color: #0c0c0d !important; color: #f2f2f0 !important; padding-bottom: 5rem; }
   .stage-ghost { display: none; }
   .stage-top { position: static; padding-bottom: 1rem; }

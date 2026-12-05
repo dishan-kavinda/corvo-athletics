@@ -72,7 +72,7 @@ export function ProductStage({ products }: { products: Product[] }) {
   const cur = PHASES[phase];
 
   return (
-    <section ref={wrapRef} aria-label="The range" className="stage-wrap">
+    <section ref={wrapRef} aria-label="The range" className="stage-wrap" style={{ backgroundColor: cur.bg }}>
       <div
         ref={stageRef}
         className="stage"
