@@ -88,20 +88,21 @@ export function ProductStage({ products }: { products: Product[] }) {
           <p className="stage-pitch">
             <span className="font-semibold">Training wear made to fit.</span> Designed in New Zealand, printed to order.
           </p>
-          <div className="stage-dots" role="group" aria-label="Choose product">
-            {products.slice(0, n).map((p, i) => (
-              <button
-                key={p.slug}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Show ${p.name}`}
-                aria-current={phase === i ? 'true' : undefined}
-                className="stage-dot"
-              >
-                <span aria-hidden="true" />
-              </button>
-            ))}
-          </div>
+        </div>
+
+        <div className="stage-dots" role="group" aria-label="Choose product">
+          {products.slice(0, n).map((p, i) => (
+            <button
+              key={p.slug}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Show ${p.name}`}
+              aria-current={phase === i ? 'true' : undefined}
+              className="stage-dot"
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
         </div>
 
         {/* slides */}

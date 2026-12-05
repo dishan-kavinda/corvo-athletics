@@ -329,10 +329,10 @@ body {
   justify-content: space-between; gap: 1rem; padding-top: 1rem;
 }
 .stage-pitch { max-width: 28ch; font-size: 1rem; line-height: 1.35; }
-.stage-dots { display: flex; }
+.stage-dots { position: absolute; z-index: 4; right: max(0.25rem, calc((100vw - 1360px) / 2 + 0.25rem)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
 .stage-dot { display: grid; width: 44px; height: 44px; place-items: center; }
-.stage-dot span { display: block; width: 12px; height: 12px; border-radius: 999px; border: 2px solid currentColor; opacity: 0.55; transition: all 300ms var(--ease); }
-.stage-dot[aria-current='true'] span { background: currentColor; opacity: 1; width: 28px; }
+.stage-dot span { display: block; width: 12px; height: 12px; border-radius: 999px; border: 2px solid currentColor; opacity: 0.55; transition: height 300ms var(--ease), opacity 300ms var(--ease), background-color 300ms var(--ease); }
+.stage-dot[aria-current='true'] span { background: currentColor; opacity: 1; height: 28px; }
 .stage-slide {
   position: absolute; inset: 0 0 44px 0; display: flex; flex-direction: column; z-index: 2;
   transition: opacity 600ms var(--ease), transform 700ms var(--ease);
@@ -358,7 +358,9 @@ body {
   .stage-count { grid-column: 1 / -1; }
   .stage-cta { left: 1rem; right: 1rem; bottom: calc(44px + 0.8rem); justify-content: center; }
   .stage-pitch { font-size: 0.95rem; max-width: 24ch; }
+  .stage-art { padding-inline: 2.75rem; }
 }
+/* centre-fix */
 @media (prefers-reduced-motion: reduce) {
   .stage-wrap { height: auto; background-color: #0c0c0d !important; }
   .stage { position: static; height: auto; min-height: 0; background-color: #0c0c0d !important; color: #f2f2f0 !important; padding-bottom: 5rem; }
@@ -384,3 +386,4 @@ body {
 /* reveal */
 /* deslop */
 /* palette v3 */
+/* vdots */

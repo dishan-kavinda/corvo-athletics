@@ -1200,3 +1200,10 @@ Verified working with real customer orders #10005 (DISHAN BULUGODA, 8 Mt Street 
 | 00:00 | Hero v6: pinned ProductStage (sticky, scroll phases, bg colour per product), ticker, Reveal headlines; HeroRack removed | ProductStage.tsx, Reveal.tsx, page.tsx, globals.css | verified 1440 + 390, tsc clean | ~12000 |
 | 00:00 | iOS Safari white bar under stage when toolbar collapses: stage height 100dvh, wrapper lvh + phase-matched bg | globals.css, ProductStage.tsx | not testable on real iPhone here | ~1500 |
 | 00:00 | De-slop pass 1 + palette system: bone neutrals, teal=measure/fit info, red=act; deep-teal stage phase; trust cards->rows; stat tiles removed; sentence-case labels/buttons; varied card colours | globals.css, page.tsx, ProductStage, ProductDetail, catalog, CartDrawer, SizeFinder | tsc clean, checked home+PDP | ~8000 |
+
+## Session: 2026-12-05 15:36
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 15:36 | Hero product dots made vertical rail at right edge (centred), checked 1440 and 390 | ProductStage.tsx, globals.css | ok, no collisions | ~600 |
+| 15:36 | Edited src/app/globals.css | CSS: padding-inline | ~18 |
