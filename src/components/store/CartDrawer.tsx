@@ -48,7 +48,7 @@ export function CartDrawer() {
                 aria-valuenow={pct}
                 className="mt-2 h-2 w-full bg-[var(--chalk-line)]"
               >
-                <div className="h-full bg-[var(--ink)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+                <div className="h-full bg-[var(--ice-deep)] transition-[width] duration-300" style={{ width: `${pct}%` }} />
               </div>
             </div>
 

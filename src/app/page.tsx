@@ -5,7 +5,7 @@ import { ProductStage } from '@/components/store/ProductStage';
 import { Garment } from '@/components/store/Garment';
 import { MeasureOverlay } from '@/components/store/ProductDetail';
 import { FirstDropForm } from '@/components/store/FirstDropForm';
-import { products, measureLabels } from '@/content/catalog';
+import { products } from '@/content/catalog';
 import { money, policy, STORE_OPEN } from '@/content/site';
 
 export const metadata = {
@@ -56,15 +56,7 @@ export default function Home() {
               Every product page shows the flat garment measurements for each size, a plain note on how it is cut, and a
               size guide with how to measure yourself. Launch photos add the model&apos;s height and the size worn.
             </p>
-            <dl className="mt-8 grid max-w-[460px] grid-cols-2 gap-x-6 gap-y-4 border-t border-[var(--rubber-line)] pt-6">
-              {demo.measureKeys.map((k) => (
-                <div key={k}>
-                  <dt className="stamp text-[var(--steel-light)]">{measureLabels[k]}, size {demoSize}</dt>
-                  <dd className="measure text-3xl">{m[k]} cm</dd>
-                </div>
-              ))}
-            </dl>
-            {!STORE_OPEN && <p className="mt-4 text-sm text-[var(--steel-light)]">Example uses preview figures.</p>}
+            {!STORE_OPEN && <p className="mt-4 text-sm text-[var(--steel-light)]">The measurements shown are example figures for size {demoSize} until the print partner confirms real ones.</p>}
             <Link href={`/shop/${demo.slug}`} className="btn btn-line mt-8">
               See it on a product
             </Link>
@@ -85,28 +77,26 @@ export default function Home() {
         <div className="shell">
           <h2 id="promise-h" className="display text-[clamp(2.4rem,5vw,4rem)]"><Reveal>Buying from us</Reveal></h2>
           <hr className="gauge mt-5 border-0" />
-          <dl className="mt-8 grid gap-10 md:grid-cols-3">
-            <div>
-              <dt className="display text-3xl">Free NZ shipping over {money(policy.freeShippingOver.value)}</dt>
-              <dd className="mt-3 text-[var(--steel)]">
-                Delivery within New Zealand is planned at {policy.nzDelivery.value}.{' '}
-                <Link href="/shipping" className="link-quiet text-[var(--ink)]">Shipping details</Link>
-              </dd>
-            </div>
-            <div>
-              <dt className="display text-3xl">{policy.returnsDays.value}-day returns</dt>
-              <dd className="mt-3 text-[var(--steel)]">
-                Unworn and unwashed, back to us within {policy.returnsDays.value} days of delivery for a refund or exchange.{' '}
-                <Link href="/returns" className="link-quiet text-[var(--ink)]">How returns work</Link>
-              </dd>
-            </div>
-            <div>
-              <dt className="display text-3xl">A person replies</dt>
-              <dd className="mt-3 text-[var(--steel)]">
-                Questions about size or an order go to a real inbox and get an answer within one business day.{' '}
-                <Link href="/contact" className="link-quiet text-[var(--ink)]">Contact us</Link>
-              </dd>
-            </div>
+          <dl className="mt-4 divide-y divide-[var(--chalk-line)]">
+            {[
+              {
+                t: `Free NZ shipping over ${money(policy.freeShippingOver.value)}`,
+                d: <>Delivery within New Zealand is planned at {policy.nzDelivery.value}. <Link href="/shipping" className="link-quiet text-[var(--ink)]">Shipping details</Link></>,
+              },
+              {
+                t: `${policy.returnsDays.value}-day returns`,
+                d: <>Unworn and unwashed, back to us within {policy.returnsDays.value} days of delivery for a refund or exchange. <Link href="/returns" className="link-quiet text-[var(--ink)]">How returns work</Link></>,
+              },
+              {
+                t: 'Questions',
+                d: <>Email us about a size or an order and we reply within one business day. <Link href="/contact" className="link-quiet text-[var(--ink)]">Contact us</Link></>,
+              },
+            ].map((r) => (
+              <div key={r.t} className="grid gap-2 py-6 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-10">
+                <dt className="display text-3xl">{r.t}</dt>
+                <dd className="text-lg text-[var(--steel)]">{r.d}</dd>
+              </div>
+            ))}
           </dl>
         </div>
       </section>

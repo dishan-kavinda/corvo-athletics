@@ -3,19 +3,19 @@
 /* ───────────────────────────────────────────────────────────
    Corvo Athletic — calibrated plate system
    Rubber (dark) for brand surfaces, chalk (light) for shopping.
-   Action colour: crimson plate red, echoing the raven's eye. Cool contrast accent: ice (teal), dark surfaces only.
+   Action colour: crimson plate red, echoing the raven's eye. Red = act (buy, select). Teal (ice) = measure and fit information.
    ─────────────────────────────────────────────────────────── */
 
 @theme inline {
   --color-rubber: #0c0c0d;
   --color-rubber-2: #151517;
   --color-rubber-line: #2a2b2f;
-  --color-chalk: #ededea;
-  --color-chalk-2: #e2e2de;
-  --color-chalk-line: #c4c6ca;
+  --color-chalk: #ece6d9;
+  --color-chalk-2: #e2dbcb;
+  --color-chalk-line: #cbc3b0;
   --color-ink: #111113;
   --color-steel: #5a5d64;
-  --color-steel-light: #a3a6ad;
+  --color-steel-light: #a9a79f;
   --color-plate: #d9262e;
   --color-plate-deep: #b71c23;
   --color-plate-bright: #f0535a;
@@ -29,14 +29,15 @@
   --rubber: #0c0c0d;
   --rubber-2: #151517;
   --rubber-line: #2a2b2f;
-  --chalk: #ededea;
-  --chalk-2: #e2e2de;
-  --chalk-line: #c4c6ca;
+  --chalk: #ece6d9;
+  --chalk-2: #e2dbcb;
+  --chalk-line: #cbc3b0;
   --ink: #111113;
   --steel: #5a5d64;
-  --steel-light: #a3a6ad;
+  --steel-light: #a9a79f;
   --plate: #d9262e;
-  --ice: #38d9cf; /* cool contrast accent, dark surfaces only */
+  --ice: #38d9cf; /* cool accent on dark: measurements, fit, info */
+  --ice-deep: #0b6b67; /* same accent on bone, 5:1 */
   --plate-deep: #b71c23;
   --plate-bright: #f0535a;
   --flag: #f2c230;
@@ -105,11 +106,10 @@ body {
 }
 .stamp {
   font-family: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.8125rem;
-  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  font-size: 0.9375rem;
+  line-height: 1.25;
 }
 .measure {
   font-family: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
@@ -165,10 +165,9 @@ body {
   min-height: 48px;
   padding: 0 1.75rem;
   font-family: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
-  font-weight: 700;
-  font-size: 1.0625rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
   border: 2px solid transparent;
   cursor: pointer;
   transition: background-color 160ms var(--ease), color 160ms var(--ease),
@@ -350,7 +349,7 @@ body {
 .stage-cta { position: absolute; z-index: 4; right: max(1rem, calc((100vw - 1360px) / 2 + 1rem)); bottom: calc(44px + 0.9rem); min-height: 52px; font-size: 1.15rem; transition: background-color 700ms var(--ease), color 700ms var(--ease); }
 .stage-cta:hover { filter: brightness(0.92); }
 .stage-ticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 44px; overflow: hidden; border-top: 1px solid currentColor; display: flex; align-items: center; }
-.stage-ticker-track { display: flex; width: max-content; font-size: 1.15rem; letter-spacing: 0.12em; white-space: nowrap; animation: ticker 40s linear infinite; }
+.stage-ticker-track { display: flex; width: max-content; font-size: 1.15rem; letter-spacing: 0.06em; white-space: nowrap; animation: ticker 40s linear infinite; }
 .stage-ticker:hover .stage-ticker-track { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (max-width: 767px) {
@@ -383,3 +382,5 @@ body {
 .reveal[data-state='seen'] .reveal-inner { transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal-inner { transition: none; transform: none !important; } }
 /* reveal */
+/* deslop */
+/* palette v3 */

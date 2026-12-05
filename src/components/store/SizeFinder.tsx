@@ -100,7 +100,7 @@ export function SizeFinder({ product, onPick }: { product: Product; onPick: (siz
           <div aria-live="polite" className="mt-3">
             {result && (
               <div className="bg-[var(--chalk-2)] p-4">
-                <p className="display text-3xl">Try size {result.size}</p>
+                <p className="display text-3xl text-[var(--ice-deep)]">Try size {result.size}</p>
                 <p className="mt-1 text-[var(--steel)]">
                   {result.edge === 'below' && 'You are below our smallest size range, so this is the closest. '}
                   {result.edge === 'above' && 'You are above our largest size range, so this is the closest. '}

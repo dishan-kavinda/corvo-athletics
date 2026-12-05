@@ -36,7 +36,7 @@ const LINES: Record<'top' | 'shorts', Line[]> = {
 
 export function MeasureOverlay({ product, size, tone }: { product: Product; size: string | null; tone: string }) {
   const set = product.type === 'shorts' ? LINES.shorts : LINES.top;
-  const stroke = tone === 'chalk' ? '#b71c23' : '#f0535a';
+  const stroke = tone === 'chalk' ? '#0b6b67' : '#38d9cf';
   const text = tone === 'chalk' ? '#111113' : '#f4f4f2';
   const m = size ? product.measurements[size] : null;
   return (

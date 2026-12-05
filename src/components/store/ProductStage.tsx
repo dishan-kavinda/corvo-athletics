@@ -16,8 +16,8 @@ import type { Product, Tone } from '@/content/catalog';
 const PHASES: { bg: string; fg: string; ghost: string; tone: Tone; ctaBg: string; ctaFg: string }[] = [
   { bg: '#0c0c0d', fg: '#f2f2f0', ghost: 'rgba(255,255,255,0.07)', tone: 'chalk', ctaBg: '#d9262e', ctaFg: '#ffffff' },
   { bg: '#d9262e', fg: '#ffffff', ghost: 'rgba(0,0,0,0.16)', tone: 'black', ctaBg: '#ffffff', ctaFg: '#b71c23' },
-  { bg: '#e2e2de', fg: '#111113', ghost: 'rgba(0,0,0,0.07)', tone: 'black', ctaBg: '#111113', ctaFg: '#ffffff' },
-  { bg: '#33363c', fg: '#ffffff', ghost: 'rgba(255,255,255,0.08)', tone: 'chalk', ctaBg: '#d9262e', ctaFg: '#ffffff' },
+  { bg: '#e2dbcb', fg: '#111113', ghost: 'rgba(0,0,0,0.07)', tone: 'black', ctaBg: '#111113', ctaFg: '#ffffff' },
+  { bg: '#0c3b3c', fg: '#ffffff', ghost: 'rgba(56,217,207,0.12)', tone: 'chalk', ctaBg: '#ece6d9', ctaFg: '#0c3b3c' },
 ];
 
 const TICKER = 'TEES · HOODIES · SHORTS · DESIGNED IN NEW ZEALAND · PRINTED TO ORDER · ';

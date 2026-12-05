@@ -256,3 +256,4 @@ pm (not on PowerShell PATH) - use `npx pnpm dev`.
 - (2026-12-05) Sizing is NOT a hero element per user; hero has one action only: Shop. Hero attempts 1-5 (plate roundel, range tiles, raven-as-V, volt palette, barbell rack) all rejected as generic/AI-looking; ask what they want instead of guessing again.
 - (2026-12-05) Home hero is now a pinned scroll stage (ProductStage). Stage offset must equal real header height (6rem = 96px), not 6.5rem, or a white strip shows. Reduced motion unpins it into stacked cards.
 - (2026-12-05) iOS Safari: svh-only sticky sections leave a gap when the URL bar collapses. Use dvh for the pinned element and give its wrapper a matching background; use lvh for scroll-travel height.
+- (2026-12-05) Palette system: crimson = act (buy/select), teal (#38d9cf on dark, #0b6b67 on bone) = measurement/fit info, warm bone neutrals (#ece6d9). User felt red/black/white+grey was generic; volt rejected.
