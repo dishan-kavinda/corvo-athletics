@@ -22,7 +22,7 @@ export function SiteHeader() {
             : 'Preview: shop opens soon. Pictures are mockups.'}
         </p>
       </div>
-      <div className="shell flex h-16 items-center justify-between gap-4 border-b border-[var(--rubber-line)]">
+      <div className="shell grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4 border-b border-[var(--rubber-line)] md:flex md:justify-between">
         <div className="flex items-center gap-2 md:hidden">
           <button
             onClick={() => setMenu(true)}
@@ -37,7 +37,7 @@ export function SiteHeader() {
         </div>
 
         <Link href="/" aria-label={`${brand.name} home`} className="flex h-12 items-center md:-ml-1">
-          <Logo height={34} style={{ color: '#f4f4f2' }} />
+          <Logo height={34} className="-translate-y-[2px] md:translate-y-0" style={{ color: '#f4f4f2' }} />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
@@ -62,7 +62,7 @@ export function SiteHeader() {
           onClick={cart.open}
           aria-haspopup="dialog"
           aria-label={`Open bag, ${cart.count} ${cart.count === 1 ? 'item' : 'items'}`}
-          className="display relative -mr-2 flex h-12 min-w-12 items-center justify-center gap-2 px-2 text-[1.15rem] tracking-[0.06em] hover:text-[var(--plate-bright)]"
+          className="display relative -mr-2 flex h-12 min-w-12 items-center justify-self-end justify-center gap-2 px-2 text-[1.15rem] tracking-[0.06em] hover:text-[var(--plate-bright)]"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
             <path d="M5 8h14l-1.2 12H6.2L5 8Z" />

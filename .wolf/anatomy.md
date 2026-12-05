@@ -1,7 +1,7 @@
 # anatomy.md
 
-> Auto-maintained by OpenWolf. Last scanned: 2026-12-05T02:36:47.697Z
-> Files: 1 tracked | Anatomy hits: 0 | Misses: 0
+> Auto-maintained by OpenWolf. Last scanned: 2026-12-05T02:42:42.361Z
+> Files: 2 tracked | Anatomy hits: 0 | Misses: 0
 
 ## ../../../../AppData/Local/Temp/
 
@@ -26,7 +26,7 @@
 
 ## src/app/
 
-- `globals.css` — Styles: 79 rules, 31 vars (~4378 tok)
+- `globals.css` — Styles: 79 rules, 31 vars (~4399 tok)
 
 ## src/app/about/
 
@@ -120,6 +120,7 @@
 
 ## src/components/store/
 
+- `SiteHeader.tsx` — SiteHeader — renders modal (~1351 tok)
 
 ## src/components/svg/
 

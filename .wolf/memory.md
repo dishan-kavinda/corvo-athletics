@@ -1207,3 +1207,16 @@ Verified working with real customer orders #10005 (DISHAN BULUGODA, 8 Mt Street 
 |------|--------|---------|---------|--------|
 | 15:36 | Hero product dots made vertical rail at right edge (centred), checked 1440 and 390 | ProductStage.tsx, globals.css | ok, no collisions | ~600 |
 | 15:36 | Edited src/app/globals.css | CSS: padding-inline | ~18 |
+| 15:38 | Edited src/components/store/SiteHeader.tsx | 2→2 lines | ~60 |
+| 15:38 | Edited src/components/store/SiteHeader.tsx | inline fix | ~24 |
+| 15:38 | Edited src/components/store/SiteHeader.tsx | "#f4f4f2" → "-translate-y-[2px] md:tra" | ~28 |
+| 15:39 | Edited src/app/globals.css | CSS: inset | ~31 |
+| 15:39 | Edited src/app/globals.css | 3→3 lines | ~14 |
+| 15:40 | Edited src/app/globals.css | 3→3 lines | ~14 |
+| 15:41 | Edited src/app/globals.css | CSS: transform | ~21 |
+| 15:41 | Edited src/app/globals.css | 3→3 lines | ~21 |
+| 15:42 | Edited src/app/globals.css | 3→3 lines | ~21 |
+| 15:42 | Edited src/app/globals.css | 3→3 lines | ~21 |
+| 15:42 | Edited src/app/globals.css | 3→3 lines | ~21 |
+| 15:42 | Edited src/app/globals.css | 3→3 lines | ~22 |
+| 15:42 | Edited src/app/globals.css | 3→3 lines | ~17 |

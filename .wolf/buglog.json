@@ -2890,6 +2890,54 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-05T02:36:47.705Z"
+    },
+    {
+      "id": "bug-178",
+      "timestamp": "2026-12-05T02:38:39.596Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/components/store/SiteHeader.tsx",
+      "root_cause": "Had \"shell flex h-16 items-center justify-between gap-",
+      "fix": "Changed to \"shell grid h-16 grid-cols-[1fr_auto_1fr] items-ce",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 2,
+      "last_seen": "2026-12-05T02:38:40.383Z"
+    },
+    {
+      "id": "bug-179",
+      "timestamp": "2026-12-05T02:39:41.244Z",
+      "error_message": "CSS fix: inset",
+      "file": "src/app/globals.css",
+      "root_cause": "inset: 3.2rem 0 11rem 0 → 3.2rem 0 20.9rem 0",
+      "fix": "Changed inset: 3.2rem 0 11rem 0 → 3.2rem 0 20.9rem 0",
+      "tags": [
+        "auto-detected",
+        "style-fix",
+        "css"
+      ],
+      "related_bugs": [],
+      "occurrences": 7,
+      "last_seen": "2026-12-05T02:42:32.676Z"
+    },
+    {
+      "id": "bug-180",
+      "timestamp": "2026-12-05T02:41:24.714Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/app/globals.css",
+      "root_cause": "2 lines replaced/restructured",
+      "fix": "Rewrote 3→3 lines (2 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "css"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T02:41:24.714Z"
     }
   ]
 }
