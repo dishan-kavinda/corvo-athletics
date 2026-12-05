@@ -12,6 +12,10 @@ export const metadata = {
   alternates: { canonical: '/' },
 };
 
+const heroOrder = ['corvo-pullover-hoodie', 'corvo-training-tee', 'corvo-oversized-tee', 'corvo-training-shorts']
+  .map((slug) => products.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
 export default function Home() {
   const demo = products[0];
   const demoSize = 'M';
@@ -20,7 +24,7 @@ export default function Home() {
   return (
     <>
       {/* ── 1. First screen: pinned product stage, one action ── */}
-      <ProductStage products={products.slice(0, 4)} />
+      <ProductStage products={heroOrder} />
 
       {/* ── 2. The range ── */}
       <section aria-labelledby="range-h" className="py-16 md:py-24">

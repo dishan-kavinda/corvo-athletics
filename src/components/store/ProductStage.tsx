@@ -13,11 +13,11 @@ import type { Product, Tone } from '@/content/catalog';
  * Reduced motion: the stage unpins and the four products stack as cards.
  */
 
-const PHASES: { bg: string; fg: string; ghost: string; tone: Tone; ctaBg: string; ctaFg: string }[] = [
-  { bg: '#0c0c0d', fg: '#f2f2f0', ghost: 'rgba(255,255,255,0.07)', tone: 'chalk', ctaBg: '#d9262e', ctaFg: '#ffffff' },
-  { bg: '#d9262e', fg: '#ffffff', ghost: 'rgba(0,0,0,0.16)', tone: 'black', ctaBg: '#ffffff', ctaFg: '#b71c23' },
-  { bg: '#e2dbcb', fg: '#111113', ghost: 'rgba(0,0,0,0.07)', tone: 'black', ctaBg: '#111113', ctaFg: '#ffffff' },
-  { bg: '#0c3b3c', fg: '#ffffff', ghost: 'rgba(56,217,207,0.12)', tone: 'chalk', ctaBg: '#ece6d9', ctaFg: '#0c3b3c' },
+const PHASES: { bg: string; fg: string; ghost: string; ghostV: string; ghostO: string; tone: Tone; ctaBg: string; ctaFg: string }[] = [
+  { bg: '#e2dbcb', fg: '#111113', ghost: 'rgba(0,0,0,0.07)', ghostV: 'rgba(217,38,46,0.22)', ghostO: 'rgba(11,107,103,0.18)', tone: 'black', ctaBg: '#111113', ctaFg: '#ffffff' },
+  { bg: '#0c0c0d', fg: '#f2f2f0', ghost: 'rgba(255,255,255,0.07)', ghostV: 'rgba(190,62,68,0.2)', ghostO: 'rgba(90,190,184,0.1)', tone: 'chalk', ctaBg: '#d9262e', ctaFg: '#ffffff' },
+  { bg: '#d9262e', fg: '#ffffff', ghost: 'rgba(0,0,0,0.16)', ghostV: 'rgba(255,255,255,0.2)', ghostO: 'rgba(12,12,13,0.3)', tone: 'black', ctaBg: '#ffffff', ctaFg: '#b71c23' },
+  { bg: '#0c3b3c', fg: '#ffffff', ghost: 'rgba(56,217,207,0.12)', ghostV: 'rgba(236,230,217,0.2)', ghostO: 'rgba(56,217,207,0.26)', tone: 'chalk', ctaBg: '#ece6d9', ctaFg: '#0c3b3c' },
 ];
 
 export function ProductStage({ products }: { products: Product[] }) {
@@ -74,12 +74,16 @@ export function ProductStage({ products }: { products: Product[] }) {
       <div
         ref={stageRef}
         className="stage"
-        style={{ backgroundColor: cur.bg, color: cur.fg, ['--ghost' as string]: cur.ghost }}
+        style={{ backgroundColor: cur.bg, color: cur.fg, ['--ghost' as string]: cur.ghost, ['--ghost-v' as string]: cur.ghostV, ['--ghost-o' as string]: cur.ghostO }}
       >
         <h1 className="sr-only">Corvo Athletic. Training wear made to fit.</h1>
 
         {/* ghost wordmark */}
-        <div aria-hidden="true" className="stage-ghost display">CORVO</div>
+        <div aria-hidden="true" className="stage-ghost display">
+          <span>
+            COR<i className="gv">V</i><i className="go">O</i>
+          </span>
+        </div>
 
         {/* top row: pitch + product dots */}
         <div className="stage-top shell">
