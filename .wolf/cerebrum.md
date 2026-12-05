@@ -255,3 +255,4 @@ pm (not on PowerShell PATH) - use `npx pnpm dev`.
 - (2026-12-05) Browser screenshot tool at scale<1 can show a stale mid-animation frame; use scale 1 after waiting. Tailwind v4 uses the CSS translate property, so animating transform on top of translate-* classes double-offsets: use inline/own transforms.
 - (2026-12-05) Sizing is NOT a hero element per user; hero has one action only: Shop. Hero attempts 1-5 (plate roundel, range tiles, raven-as-V, volt palette, barbell rack) all rejected as generic/AI-looking; ask what they want instead of guessing again.
 - (2026-12-05) Home hero is now a pinned scroll stage (ProductStage). Stage offset must equal real header height (6rem = 96px), not 6.5rem, or a white strip shows. Reduced motion unpins it into stacked cards.
+- (2026-12-05) iOS Safari: svh-only sticky sections leave a gap when the URL bar collapses. Use dvh for the pinned element and give its wrapper a matching background; use lvh for scroll-travel height.
