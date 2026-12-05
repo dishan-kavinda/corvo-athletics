@@ -2920,8 +2920,8 @@
         "css"
       ],
       "related_bugs": [],
-      "occurrences": 7,
-      "last_seen": "2026-12-05T02:42:32.676Z"
+      "occurrences": 10,
+      "last_seen": "2026-12-05T02:45:59.750Z"
     },
     {
       "id": "bug-180",
@@ -2938,6 +2938,86 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-12-05T02:41:24.714Z"
+    },
+    {
+      "id": "bug-181",
+      "timestamp": "2026-12-05T02:45:02.856Z",
+      "error_message": "Significant refactor of ",
+      "file": "src/components/store/ProductStage.tsx",
+      "root_cause": "7 lines replaced/restructured",
+      "fix": "Rewrote 7→6 lines (7 removed)",
+      "tags": [
+        "auto-detected",
+        "refactor",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T02:45:02.856Z"
+    },
+    {
+      "id": "bug-182",
+      "timestamp": "2026-12-05T02:45:03.213Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/components/store/ProductStage.tsx",
+      "root_cause": "Had 'TEES · HOODIES · SHORTS · DESIGNED IN NEW ZEALAND",
+      "fix": "Changed to 'Tees, hoodies and shorts'",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T02:45:03.213Z"
+    },
+    {
+      "id": "bug-183",
+      "timestamp": "2026-12-05T02:45:03.937Z",
+      "error_message": "Wrong reference: ticker should be facts",
+      "file": "src/app/globals.css",
+      "root_cause": "Used \"ticker\" instead of \"facts\"",
+      "fix": "Changed ticker → facts",
+      "tags": [
+        "auto-detected",
+        "wrong-reference",
+        "css"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T02:45:03.938Z"
+    },
+    {
+      "id": "bug-184",
+      "timestamp": "2026-12-05T02:45:32.071Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/components/store/Garment.tsx",
+      "root_cause": "Had '68%'",
+      "fix": "Changed to '57.5%'",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T02:45:32.071Z"
+    },
+    {
+      "id": "bug-185",
+      "timestamp": "2026-12-05T02:45:58.735Z",
+      "error_message": "CSS fix: strip",
+      "file": "src/components/store/ProductStage.tsx",
+      "root_cause": "strip: static, plain */ → facts about the product on screen */",
+      "fix": "Changed strip: static, plain */ → facts about the product on screen */",
+      "tags": [
+        "auto-detected",
+        "style-fix",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T02:45:58.735Z"
     }
   ]
 }

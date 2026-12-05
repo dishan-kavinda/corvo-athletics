@@ -61,7 +61,7 @@ const SHORTS = {
 const chestLogo: Record<ProductType, { left: string; top: string; width: string }> = {
   tee: { left: '36%', top: '27%', width: '28%' },
   hoodie: { left: '37%', top: '35%', width: '26%' },
-  shorts: { left: '68%', top: '45%', width: '15%' },
+  shorts: { left: '57.5%', top: '43%', width: '15%' },
 };
 
 export function Garment({ type, tone = 'black', variant = 'regular', label, className }: GarmentProps) {

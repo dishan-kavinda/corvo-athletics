@@ -20,8 +20,6 @@ const PHASES: { bg: string; fg: string; ghost: string; tone: Tone; ctaBg: string
   { bg: '#0c3b3c', fg: '#ffffff', ghost: 'rgba(56,217,207,0.12)', tone: 'chalk', ctaBg: '#ece6d9', ctaFg: '#0c3b3c' },
 ];
 
-const TICKER = 'TEES · HOODIES · SHORTS · DESIGNED IN NEW ZEALAND · PRINTED TO ORDER · ';
-
 export function ProductStage({ products }: { products: Product[] }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -146,13 +144,25 @@ export function ProductStage({ products }: { products: Product[] }) {
           Shop the range
         </Link>
 
-        {/* ticker */}
-        <div className="stage-ticker" aria-hidden="true">
-          <div className="stage-ticker-track display">
-            <span>{TICKER.repeat(4)}</span>
-            <span>{TICKER.repeat(4)}</span>
+        {/* spec strip: facts about the product on screen */}
+        <dl className="stage-facts">
+          <div>
+            <dt className="sr-only">Fit</dt>
+            <dd>{products[phase].fit}</dd>
           </div>
-        </div>
+          <div>
+            <dt>Sizes</dt>
+            <dd className="measure">
+              {products[phase].sizes[0]} to {products[phase].sizes[products[phase].sizes.length - 1]}
+            </dd>
+          </div>
+          <div>
+            <dt className="sr-only">Colours</dt>
+            <dd>
+              {products[phase].colours.length} {products[phase].colours.length === 1 ? 'colour' : 'colours'}
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
